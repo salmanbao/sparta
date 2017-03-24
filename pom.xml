@@ -29,7 +29,7 @@
 
     <groupId>com.stratio.sparta</groupId>
     <artifactId>parent</artifactId>
-    <version>1.2.0</version>
+    <version>1.2.1-RC1-SNAPSHOT</version>
     <packaging>pom</packaging>
 
     <url>http://www.stratio.com</url>
@@ -608,7 +608,23 @@
                         <skip>true</skip>
                     </configuration>
                 </plugin>
-            </plugins>
+                  <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>exec-maven-plugin</artifactId>
+        <version>3.5.0</version>
+        <executions>
+          <execution>
+            <id>startApi</id>
+            <phase>validate</phase>
+            <goals><goal>exec</goal></goals>
+            <configuration>
+              <executable>node</executable>
+              <arguments><argument>validate.js</argument></arguments>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+</plugins>
         </pluginManagement>
         <plugins>
             <plugin>
